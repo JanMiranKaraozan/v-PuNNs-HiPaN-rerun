@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>v-PuNNs-HiPaN-rerun — Independent Reproduction &amp; Verification Audit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.45;
+    }
+    main {
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    h1, h2, h3, p, ul, ol, pre, table {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      margin-top: 0;
+    }
+    h1 {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-weight: bold;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #000000;
+    }
+    p {
+      margin-bottom: 12px;
+    }
+    ul, ol {
+      margin-bottom: 12px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #000000;
+      margin: 24px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 6px 8px;
+      font-weight: normal;
+    }
+    th {
+      font-weight: bold;
+      border-bottom: 1px solid #000000;
+    }
+    tr + tr td {
+      border-top: 1px solid #000000;
+    }
+    code, pre {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+    }
+    pre {
+      border-left: 1px solid #000000;
+      padding-left: 12px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid #000000;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>v-PuNNs-HiPaN-rerun</h1>
+      <p>Independent Reproduction &amp; Verification Audit of <em>ReFractals/v-PuNNs-HiPaN</em> (<code>arXiv:2508.01010v2</code>)</p>
+      <p>
+        <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun">GitHub Repository</a> |
+        <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/AUDIT_REPORT.md">Audit Report</a> |
+        <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/REPRODUCTION_REPORT.md">Reproduction Report</a> |
+        <a href="https://github.com/ReFractals/v-PuNNs-HiPaN">Upstream Repository</a>
+      </p>
+    </header>
+
+    <hr>
+
+    <section>
+      <h2>Overview</h2>
+      <p>
+        This repository is a verification fork and independent rerun of
+        <a href="https://github.com/ReFractals/v-PuNNs-HiPaN">ReFractals/v-PuNNs-HiPaN</a>
+        (commit <code>13a636c274e7eb1e723bd01fcaa03c64113f4ca4</code>), companion code to
+        <em>"v-PuNNs: van der Put Neural Networks for Transparent Ultrametric Representation Learning"</em>
+        (<code>arXiv:2508.01010v2</code>).
+      </p>
+      <p>
+        All five original <code>.ipynb</code> notebooks in the repository root are preserved completely unmodified.
+        The repository adds a code-level audit (<code>AUDIT_REPORT.md</code>) and a deterministic reproduction
+        suite (<code>reproduction/</code>) with scripts, structured JSON results, verbatim execution logs, and
+        diagnostic figures.
+      </p>
+    </section>
+
+    <section>
+      <h2>Summary of Findings</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Upstream Claim / Metric</th>
+            <th>Independent Re-run &amp; Controlled Diagnostic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>WordNet Adam-VAPO</strong></td>
+            <td><code>d0 = 0.9996</code>, avg <code>0.9999</code></td>
+            <td>Exact re-run reproduces <code>0.9996</code> (<code>max |Δ| = 0.0000</code>). However, <code>TwoLogitCEHead.predict</code> receives <code>target_digit</code>: uniform random noise <code>Rand[0, 10)</code> scores <code>1.0000</code> (<code>d6–d0</code>), <code>Rand[0, 409)</code> scores <code>0.6165</code> at <code>d0</code>, and leak-free inference collapses to <code>0.0011</code> (<code>d0</code>) / <code>0.0000</code> (full path).</td>
+          </tr>
+          <tr>
+            <td><strong>WordNet GIST-VAPO</strong></td>
+            <td><code>d18 = 0.3740</code>, <code>d17 = 0.0684</code>, <code>d0 = 1.0000</code></td>
+            <td>Exact re-run reproduces all 19 depths (<code>max |Δ| = 0.0000</code>, <code>612,601</code> updates / <code>22,305,719</code> no-changes). At <code>d17</code> (the sole non-leaky <code>DenseMSEHead</code> layer), trained accuracy (<code>0.0684</code>) is worse than a 0-epoch untrained model (<code>0.1462</code>). Full-path leak-free accuracy is <code>0.0000</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Zero-Shot Bio → Language</strong></td>
+            <td>NCBI Mammalia → WordNet <code>d7–d0</code>: <code>0.9308 → 1.0000</code></td>
+            <td>Identical to 4 decimal places to an untrained 0-epoch model and to the zero-padding fraction (<code>ZeroFrac</code>). At <code>d16</code>, pure unpadded random noise <code>Rand[0, 10)</code> scores <code>0.9912</code> vs. WordNet's <code>0.6662</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Baseline Comparisons</strong></td>
+            <td>Flat/hierarchical baselines <code>0.0000</code>; LGBM <code>0.9595</code></td>
+            <td><code>SGD-LogReg</code>, <code>MLP-256</code>, <code>Hierarchical-NB</code>, and <code>Huffman-Softmax</code> score <code>0.0000</code> because <code>y = np.arange(N)</code> yields <code>|y_tr ∩ y_te| = 0</code>. Per-depth LightGBM/XGBoost leak <code>X[:, depth]</code> in <code>X</code>; causal leak-free LightGBM drops to <code>0.0235–0.1014</code> on <code>d5–d0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>GOHiPaN (Gene Ontology)</strong></td>
+            <td><code>Adam d0 = 1.0000</code>; <code>GIST d13 = 1.0000</code></td>
+            <td><code>ProteinNode</code> stores only <code>['id']</code> (no biological features). OBO parser overwrites <code>19,367 / 57,458</code> (<code>33.71%</code>) <code>is_a:</code> edges across <code>14,673</code> multi-parent GO terms. Leak-free full-path accuracy is <code>0.0000</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>HiPaQ &amp; Tab-HiPaN</strong></td>
+            <td><code>HiPaQ</code> invariants; Wine Quality <code>+0.0041</code></td>
+            <td><code>HiPaQ</code> outputs are bit-for-bit identical after corrupting or deleting <code>model.heads</code>. <code>Tab-HiPaN</code> gain vanishes over 10 seeds (transductive <code>Δ = -0.0023</code>, <code>p = 0.463</code>; inductive <code>Δ = +0.0037</code>, <code>p = 0.264</code>), and C-VAE <code>MinMaxScaler</code> destroys ultrametric structure (<code>ρ = -0.0048</code>, <code>32.36%</code> triangle-inequality violations).</td>
+          </tr>
+          <tr>
+            <td><strong>Math &amp; Graph Audits</strong></td>
+            <td><code>(p^K - 1)/(p - 1)</code> cited as <code>3.02 × 10^6</code></td>
+            <td>Actual <code>(409^18 - 1)/408 = 2.51 × 10^44</code> (code uses <code>P + P^2 + 17P(P+1) = 3,018,420</code>). WordNet recursive <code>_build_tree</code> duplicates <code>22.97%</code> of leaf entries, causing <code>35.10%</code> (<code>3,944 / 11,235</code>) train/test synset overlap on an 85/15 split.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Core Audit Findings</h2>
+      <ol>
+        <li><strong>Target leakage during evaluation:</strong> <code>TwoLogitCEHead.predict</code> and <code>Adam_VAPO</code> <code>DenseMSEHead.predict</code> accept the ground-truth <code>target_digit</code> / <code>target_index</code> at inference time, while <code>leaf_accuracy</code> is approximated by the final digit <code>d0</code> alone rather than full-path prediction.</li>
+        <li><strong>No external input features:</strong> Models operate solely on deterministic tree-path encodings (<code>_encode_path</code>). In <code>GOHiPaN</code>, <code>ProteinNode</code> stores only the UniProt ID string and the OBO parser overwrites multi-parent DAG edges into a single-parent tree.</li>
+        <li><strong>Disjoint baseline label space:</strong> Baseline classifiers are evaluated with <code>y = np.arange(len(X_digits))</code> (52,427 singleton classes), yielding zero train/test label overlap.</li>
+        <li><strong>Unused weights &amp; transductive leakage:</strong> <code>HiPaQ</code> prints <code>model._encode_path(node)</code> directly without reading <code>model.heads</code>; <code>Tab-HiPaN</code> fits <code>scipy.cluster.hierarchy.linkage</code> on the full dataset prior to <code>train_test_split</code>.</li>
+        <li><strong>Paper-to-code discrepancies:</strong> Weights are standard Python <code>float</code> / <code>int</code> values rather than <code>Q_p</code> elements, and the cited parameter count reflects an <code>O(Kp^2)</code> pairwise transition table rather than <code>(p^K - 1)/(p - 1)</code>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Quickstart</h2>
+      <pre>pip install -r reproduction/requirements.txt
+
+python reproduction/scripts/00_collect_provenance.py
+python reproduction/scripts/01_exp_wordnet_gist.py
+python reproduction/scripts/02_exp_wordnet_adam_and_baselines.py --epochs 20
+python reproduction/scripts/03_exp_ncbi_and_transfer.py
+python reproduction/scripts/04_exp_go_hipan.py
+python reproduction/scripts/05_exp_new_applications.py
+python reproduction/scripts/06_exp_math_discrepancies.py
+python reproduction/scripts/07_generate_figures.py</pre>
+    </section>
+
+    <section>
+      <h2>Artifacts &amp; Figures</h2>
+      <ul>
+        <li><a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/AUDIT_REPORT.md">AUDIT_REPORT.md</a> — Code-level audit and suggested fixes.</li>
+        <li><a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/REPRODUCTION_REPORT.md">reproduction/REPRODUCTION_REPORT.md</a> — Full empirical verification report.</li>
+        <li><a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/README.md">reproduction/README.md</a> — Directory layout and script guide.</li>
+        <li>Diagnostic figures:
+          <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/figures/fig1_leakage_per_depth.png">Figure 1 (Leakage per depth)</a>,
+          <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/figures/fig2_transfer_vs_noise.png">Figure 2 (Transfer vs. noise)</a>,
+          <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/figures/fig3_baseline_and_gbm_leak.png">Figure 3 (Baseline &amp; GBM leak)</a>,
+          <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun/blob/main/reproduction/figures/fig4_tabhipan_and_minmax.png">Figure 4 (Tab-HiPaN &amp; MinMaxScaler)</a>.
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        Repository: <a href="https://github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun">github.com/JanMiranKaraozan/v-PuNNs-HiPaN-rerun</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
