@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janmirankaraozan.github.io/v-PuNNs-HiPaN-rerun/sitemap.xml
