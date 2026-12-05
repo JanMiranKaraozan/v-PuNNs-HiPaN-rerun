@@ -1,0 +1,41 @@
+================================================================================
+EXPERIMENT 5: HiPaQ & Tab-HiPaN Re-run and Controlled Audits
+================================================================================
+
+--- Part A: HiPaQ (Cell 1) ---
+Leaves: 110 | Prime P: 11 | Train time: 0.036s
+Embeddings identical before vs after fit():           True
+Embeddings identical after corrupting model.heads:    True
+Embeddings identical after deleting model.heads:      True
+All 5 published demo invariants matched verbatim:     True
+Node relabeling changes 'canonical' invariant:        True
+
+--- Part B: Tab-HiPaN (Cells 8 & 9, UCI White Wine Quality) ---
+Loaded Wine Quality dataset: shape=(4898, 12)
+Full Ward dendrogram: max_depth=19, prime_P=3, unique_embeddings=4898
+
+Multi-seed Tab-HiPaN RandomForest Results (10 splits):
+  Seed    Baseline    Transductive    Δ Trans    Inductive    Δ Ind
+------  ----------  --------------  ---------  -----------  -------
+    42      0.6898          0.6939     0.0041       0.7112   0.0214
+     0      0.6500          0.6673     0.0173       0.6622   0.0122
+     1      0.6959          0.6816    -0.0143       0.6857  -0.0102
+     2      0.6704          0.6663    -0.0041       0.6653  -0.0051
+     3      0.6541          0.6561     0.0020       0.6684   0.0143
+     4      0.6837          0.6714    -0.0122       0.6806  -0.0031
+     5      0.6816          0.6847     0.0031       0.6827   0.0010
+     6      0.6918          0.6898    -0.0020       0.6918   0.0000
+     7      0.6939          0.6806    -0.0133       0.6939   0.0000
+     8      0.6939          0.6898    -0.0041       0.7000   0.0061
+
+Seed 42 (Published: Base=0.6898, Enh=0.6939): Re-run Base=0.6898, Trans=0.6939, Ind=0.7112
+10-seed Mean Baseline:      0.6805 ± 0.0168
+10-seed Mean Transductive:  0.6782 ± 0.0123 (mean Δ=-0.0023, paired t=-0.767, p=0.4629)
+10-seed Mean Inductive:     0.6842 ± 0.0158 (mean Δ=+0.0037, paired t=1.191, p=0.2641)
+
+--- Part C: C-VAE MinMaxScaler Ultrametric Distortion (Cell 9) ---
+Sampled pairs: 19,996
+Spearman rank correlation (|x-y|_3 vs |MinMax(x)-MinMax(y)|): rho = -0.0048 (p = 4.97e-01)
+Strong triangle inequality violations (10,000 triplets):
+  Raw p-adic distance |x-y|_3:              0/10000 (0.00%)
+  MinMaxScaler [0,1] Euclidean distance:    3236/10000 (32.36%)

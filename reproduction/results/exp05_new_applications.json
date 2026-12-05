@@ -1,0 +1,167 @@
+{
+  "experiment": "exp05_new_applications",
+  "source_notebook": "V_PuNNs_HiPaN_New_Applications_and_Potentialities_(with_GIST_VAPO).ipynb",
+  "part_a_hipaq": {
+    "leaves": 110,
+    "prime_P": 11,
+    "train_time_sec": 0.0358,
+    "embeddings_identical_before_vs_after_fit": true,
+    "embeddings_identical_after_corrupting_heads": true,
+    "embeddings_identical_after_deleting_heads": true,
+    "published_demo_comparison": {
+      "Ground State": {
+        "published": 0,
+        "rerun": 0,
+        "match": true
+      },
+      "First Excited State": {
+        "published": 1331,
+        "rerun": 1331,
+        "match": true
+      },
+      "A p-orbital State": {
+        "published": 1452,
+        "rerun": 1452,
+        "match": true
+      },
+      "A d-orbital State": {
+        "published": 2904,
+        "rerun": 2904,
+        "match": true
+      },
+      "A High Energy State": {
+        "published": 5897,
+        "rerun": 5897,
+        "match": true
+      }
+    },
+    "relabeling_sensitivity": {
+      "original_ids_to_digit": {
+        "A_group": 0,
+        "B_group": 1,
+        "C_group": 2
+      },
+      "renamed_ids_to_digit": {
+        "B_group": 0,
+        "C_group": 1,
+        "Z_renamed_A_group": 2
+      },
+      "invariant_changed_on_relabeling": true
+    }
+  },
+  "part_b_tabhipan": {
+    "n_samples": 4898,
+    "n_features": 11,
+    "full_dendrogram_max_depth": 19,
+    "published_seed42": {
+      "baseline": 0.6898,
+      "enhanced_transductive": 0.6939
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "baseline_acc": 0.689795918367347,
+        "transductive_padic_acc": 0.6938775510204082,
+        "inductive_padic_acc": 0.7112244897959183,
+        "delta_transductive": 0.004081632653061162,
+        "delta_inductive": 0.021428571428571352
+      },
+      {
+        "seed": 0,
+        "baseline_acc": 0.65,
+        "transductive_padic_acc": 0.6673469387755102,
+        "inductive_padic_acc": 0.6622448979591836,
+        "delta_transductive": 0.01734693877551019,
+        "delta_inductive": 0.012244897959183598
+      },
+      {
+        "seed": 1,
+        "baseline_acc": 0.6959183673469388,
+        "transductive_padic_acc": 0.6816326530612244,
+        "inductive_padic_acc": 0.6857142857142857,
+        "delta_transductive": -0.014285714285714346,
+        "delta_inductive": -0.010204081632653073
+      },
+      {
+        "seed": 2,
+        "baseline_acc": 0.6704081632653062,
+        "transductive_padic_acc": 0.6663265306122449,
+        "inductive_padic_acc": 0.6653061224489796,
+        "delta_transductive": -0.004081632653061273,
+        "delta_inductive": -0.005102040816326592
+      },
+      {
+        "seed": 3,
+        "baseline_acc": 0.6540816326530612,
+        "transductive_padic_acc": 0.6561224489795918,
+        "inductive_padic_acc": 0.6683673469387755,
+        "delta_transductive": 0.0020408163265306367,
+        "delta_inductive": 0.014285714285714346
+      },
+      {
+        "seed": 4,
+        "baseline_acc": 0.6836734693877551,
+        "transductive_padic_acc": 0.6714285714285714,
+        "inductive_padic_acc": 0.6806122448979591,
+        "delta_transductive": -0.01224489795918371,
+        "delta_inductive": -0.003061224489795955
+      },
+      {
+        "seed": 5,
+        "baseline_acc": 0.6816326530612244,
+        "transductive_padic_acc": 0.6846938775510204,
+        "inductive_padic_acc": 0.6826530612244898,
+        "delta_transductive": 0.003061224489795955,
+        "delta_inductive": 0.0010204081632653184
+      },
+      {
+        "seed": 6,
+        "baseline_acc": 0.6918367346938775,
+        "transductive_padic_acc": 0.689795918367347,
+        "inductive_padic_acc": 0.6918367346938775,
+        "delta_transductive": -0.0020408163265305257,
+        "delta_inductive": 0.0
+      },
+      {
+        "seed": 7,
+        "baseline_acc": 0.6938775510204082,
+        "transductive_padic_acc": 0.6806122448979591,
+        "inductive_padic_acc": 0.6938775510204082,
+        "delta_transductive": -0.013265306122449028,
+        "delta_inductive": 0.0
+      },
+      {
+        "seed": 8,
+        "baseline_acc": 0.6938775510204082,
+        "transductive_padic_acc": 0.689795918367347,
+        "inductive_padic_acc": 0.7,
+        "delta_transductive": -0.004081632653061162,
+        "delta_inductive": 0.006122448979591799
+      }
+    ],
+    "summary": {
+      "baseline_mean": 0.6805102040816327,
+      "baseline_std": 0.016838967762309736,
+      "transductive_mean": 0.6781632653061224,
+      "transductive_std": 0.012322129832675421,
+      "transductive_mean_delta": -0.0023469387755102877,
+      "transductive_paired_t": -0.76661934594529,
+      "transductive_paired_p": 0.46294154167257523,
+      "inductive_mean": 0.6841836734693877,
+      "inductive_std": 0.015773293810444816,
+      "inductive_mean_delta": 0.003673469387755035,
+      "inductive_paired_t": 1.1909189467563166,
+      "inductive_paired_p": 0.2641461595100652
+    }
+  },
+  "part_c_cvae_minmax_distortion": {
+    "n_pairs": 19996,
+    "spearman_rho": -0.004806454965496023,
+    "spearman_p": 0.4967395042612526,
+    "n_triplets": 10000,
+    "padic_ultrametric_violations": 0,
+    "padic_ultrametric_violation_rate": 0.0,
+    "minmax_euclidean_ultrametric_violations": 3236,
+    "minmax_euclidean_ultrametric_violation_rate": 0.3236
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "timestamp_utc": "2026-12-05T13:04:54.641652+00:00",
+  "git": {
+    "head_commit": "13a636c274e7eb1e723bd01fcaa03c64113f4ca4",
+    "head_subject": "Add files via upload",
+    "branch": "main",
+    "remote_origin": "https://github.com/ReFractals/v-PuNNs-HiPaN.git"
+  },
+  "system": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "cpu_count_logical": 4,
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "nltk": "3.10.4",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "tabulate": "0.10.0",
+    "tqdm": "4.70.1",
+    "pypdf": "7.2.0"
+  },
+  "source_notebooks": {
+    "GOHiPaN_(Adam_VAPO)_Proteins_Classifier.ipynb": {
+      "bytes": 1770626,
+      "sha256": "70eccdd52ccc41d43e58857b142c8643dcc2bd7f43521309d5378f9ff6e5b02f"
+    },
+    "GOHiPaN_DS_(GIST_VAPO)_Proteins_Classifier.ipynb": {
+      "bytes": 2949257,
+      "sha256": "4aab33b27b6733d2199ac3644a2b7504378fb57cc084ad4eb70f0def5d12e91c"
+    },
+    "V_PuNN_HiPaN_(Adam_VAPO).ipynb": {
+      "bytes": 9639122,
+      "sha256": "da999b71d2f5c274e8bc7abc35eb7c7d8e3828b6c33ef5d1247f60509d347016"
+    },
+    "V_PuNN_HiPaN_DS_(GIST_VAPO).ipynb": {
+      "bytes": 4742016,
+      "sha256": "e678fb5dd7bd7cd8e959a51675a5a63c476cbcee2871876b34dc2b0cb751768a"
+    },
+    "V_PuNNs_HiPaN_New_Applications_and_Potentialities_(with_GIST_VAPO).ipynb": {
+      "bytes": 567373,
+      "sha256": "f93c7eed27acb0d6846fe0e1494ab5bc178022df635ec976ef198ee09742a6c3"
+    }
+  }
+}

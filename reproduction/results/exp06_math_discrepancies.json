@@ -1,0 +1,65 @@
+{
+  "experiment": "exp06_math_discrepancies",
+  "parameter_count": {
+    "prime_P": 409,
+    "K": 18,
+    "paper_formula_str": "(p^K - 1) / (p - 1)",
+    "paper_formula_exact_str": "251396589143633789181476022253623125223872490",
+    "paper_formula_scientific": "2.513966e+44",
+    "paper_formula_num_digits": 45,
+    "code_formula_str": "P + P^2 + (K - 1) * P * (P + 1)",
+    "code_formula_exact": 3018420,
+    "reported_count": 3018420,
+    "exact_match_with_code": true,
+    "orders_of_magnitude_discrepancy": 37.92
+  },
+  "notebook_type_scan": {
+    "GOHiPaN_(Adam_VAPO)_Proteins_Classifier.ipynb": {
+      "has_AdamScalar_float": true,
+      "has_GISTScalar_int": false,
+      "has_leaky_indicator_alpha_0_01": false,
+      "mentions_padic_field_library": false
+    },
+    "GOHiPaN_DS_(GIST_VAPO)_Proteins_Classifier.ipynb": {
+      "has_AdamScalar_float": false,
+      "has_GISTScalar_int": true,
+      "has_leaky_indicator_alpha_0_01": false,
+      "mentions_padic_field_library": false
+    },
+    "V_PuNN_HiPaN_(Adam_VAPO).ipynb": {
+      "has_AdamScalar_float": true,
+      "has_GISTScalar_int": false,
+      "has_leaky_indicator_alpha_0_01": false,
+      "mentions_padic_field_library": false
+    },
+    "V_PuNN_HiPaN_DS_(GIST_VAPO).ipynb": {
+      "has_AdamScalar_float": false,
+      "has_GISTScalar_int": true,
+      "has_leaky_indicator_alpha_0_01": false,
+      "mentions_padic_field_library": false
+    },
+    "V_PuNNs_HiPaN_New_Applications_and_Potentialities_(with_GIST_VAPO).ipynb": {
+      "has_AdamScalar_float": false,
+      "has_GISTScalar_int": true,
+      "has_leaky_indicator_alpha_0_01": false,
+      "mentions_padic_field_library": false
+    }
+  },
+  "ultrametric_triangle_inequality": {
+    "prime_P": 409,
+    "n_triplets": 100000,
+    "wordnet_violations": 0,
+    "random_integers_violations": 0
+  },
+  "wordnet_dag_overwriting": {
+    "total_leaf_entries": 74897,
+    "unique_leaf_synsets": 57692,
+    "duplicate_leaf_entries": 17205,
+    "duplicate_leaf_fraction": 0.22971547592026384,
+    "unique_padic_encodings": 57681,
+    "revisited_nodes_count": 16636,
+    "multi_parent_synsets_count": 1422,
+    "train_test_exact_synset_overlap_85_15": 3944,
+    "train_test_exact_synset_overlap_frac_85_15": 0.3510458388963062
+  }
+}

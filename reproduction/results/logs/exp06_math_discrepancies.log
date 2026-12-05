@@ -1,0 +1,29 @@
+================================================================================
+EXPERIMENT 6: Paper-to-Code Mathematical & Structural Discrepancies
+================================================================================
+
+--- 1. Parameter Count Formula Verification (WordNet: p=409, K=18) ---
+Paper formula (p^K - 1) / (p - 1):  2.513966e+44  (45 decimal digits)
+Code formula P + P^2 + 17*P*(P+1):  3,018,420
+Reported in notebook & paper:       3,018,420 (exact match with O(K*P^2) code formula: True)
+Discrepancy factor:                 ~10^37.92 (38 orders of magnitude)
+
+--- 2. Notebook Implementation Scan (Data Types & Leaky Indicator) ---
+  GOHiPaN_(Adam_VAPO)_Proteins_Classifier.ipynb: {'has_AdamScalar_float': True, 'has_GISTScalar_int': False, 'has_leaky_indicator_alpha_0_01': False, 'mentions_padic_field_library': False}
+  GOHiPaN_DS_(GIST_VAPO)_Proteins_Classifier.ipynb: {'has_AdamScalar_float': False, 'has_GISTScalar_int': True, 'has_leaky_indicator_alpha_0_01': False, 'mentions_padic_field_library': False}
+  V_PuNN_HiPaN_(Adam_VAPO).ipynb: {'has_AdamScalar_float': True, 'has_GISTScalar_int': False, 'has_leaky_indicator_alpha_0_01': False, 'mentions_padic_field_library': False}
+  V_PuNN_HiPaN_DS_(GIST_VAPO).ipynb: {'has_AdamScalar_float': False, 'has_GISTScalar_int': True, 'has_leaky_indicator_alpha_0_01': False, 'mentions_padic_field_library': False}
+  V_PuNNs_HiPaN_New_Applications_and_Potentialities_(with_GIST_VAPO).ipynb: {'has_AdamScalar_float': False, 'has_GISTScalar_int': True, 'has_leaky_indicator_alpha_0_01': False, 'mentions_padic_field_library': False}
+
+--- 3. Ultrametric Strong Triangle Inequality Check (100,000 Triplets, p=409) ---
+WordNet _encode_path integers violations: 0/100000
+Uniform random integers [0, 10^12) violations: 0/100000
+
+--- 4. WordNet DAG-to-Tree Overwriting & Duplicate Leaf Audit ---
+Total leaf list entries (`len(all_leaves)`):        74,897
+Unique leaf synsets (`len(set(all_leaves))`):       57,692
+Duplicate leaf entries due to DAG multi-parents:    17,205 (22.97%)
+Unique p-adic integer encodings across leaves:      57,681
+Synsets visited >1 time during `_build_tree`:       16,636
+Reachable synsets with >1 hypernym (true DAG):      1,422
+Test leaves whose EXACT synset also appears in train (85/15 split, seed=42): 3,944/11,235 (35.10%)

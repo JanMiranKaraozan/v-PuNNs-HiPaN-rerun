@@ -1,0 +1,79 @@
+================================================================================
+EXPERIMENT 2: V_PuNN_HiPaN_(Adam_VAPO) WordNet & Baseline Suite Audit
+================================================================================
+WordNet HiPaN (Adam-VAPO): leaves=74,897, train=52,427, val=11,234, test=11,236, P=409, max_depth=18, num_params=3,018,420
+  --> Warming up deep heads...
+  --> Deep head warmup done (45.9s). Warming up root heads...
+  --> Post-warmup (47.3s): d0=0.9996, avg=0.9999, full_path=0.9986
+  --> Fine-tuning all heads for 20 epochs...
+    Epoch 1/20 (7.3s): d0=0.9996, avg=0.9999, full_path=0.9986
+    Epoch 5/20 (42.9s): d0=0.9996, avg=0.9999, full_path=0.9986
+    Epoch 10/20 (81.8s): d0=0.9996, avg=0.9999, full_path=0.9986
+    Epoch 20/20 (145.0s): d0=0.9996, avg=0.9999, full_path=0.9986
+
+--- Part A: WordNet HiPaN (Adam-VAPO) Per-Depth Results ---
+Depth      Published    Re-run(20ep)    0-Epoch    Rand[0,10)    Rand[0,409)    LeakFree    BayesMarkov    ZeroFrac
+-------  -----------  --------------  ---------  ------------  -------------  ----------  -------------  ----------
+d18           1.0000          1.0000     1.0000        0.1047         0.0019      1.0000         1.0000      1.0000
+d17           1.0000          1.0000     0.9996        0.1129         0.0026      0.9996         0.9996      0.9996
+d16           1.0000          1.0000     0.9978        0.2822         0.0075      0.0000         0.9982      0.9978
+d15           1.0000          1.0000     0.9941        0.3734         0.0087      0.0000         0.9964      0.9941
+d14           1.0000          1.0000     0.9899        0.3845         0.0128      0.0000         0.9958      0.9899
+d13           1.0000          1.0000     0.9807        0.4545         0.0140      0.0000         0.9907      0.9807
+d12           1.0000          1.0000     0.9585        0.5528         0.0181      0.0000         0.9778      0.9585
+d11           1.0000          1.0000     0.9227        0.7371         0.0248      0.0000         0.9628      0.9227
+d10           1.0000          1.0000     0.8471        0.7355         0.0253      0.0000         0.9170      0.8471
+d9            1.0000          1.0000     0.7195        0.8214         0.0389      0.0000         0.8477      0.7195
+d8            1.0000          1.0000     0.5643        0.9082         0.0539      0.0007         0.7812      0.5643
+d7            1.0000          1.0000     0.4388        0.9071         0.0791      0.0014         0.7161      0.4388
+d6            0.9998          0.9998     0.3276        1.0000         0.0943      0.0015         0.6055      0.3276
+d5            0.9999          0.9999     0.1933        1.0000         0.1405      0.0013         0.4640      0.1933
+d4            0.9998          0.9998     0.1424        1.0000         0.1752      0.0018         0.4160      0.1424
+d3            0.9996          0.9996     0.1188        1.0000         0.2395      0.0024         0.3078      0.1188
+d2            0.9999          0.9999     0.1088        1.0000         0.3354      0.0041         0.2490      0.1088
+d1            0.9998          0.9998     0.1462        1.0000         0.4308      0.0006         0.1913      0.1462
+d0            0.9996          0.9996     0.2279        1.0000         0.6165      0.0011         0.2256      0.2279
+Adam-VAPO d0 'leaf_accuracy' (Re-run): 0.9996 (Published: 0.9996)
+Adam-VAPO TRUE full-path accuracy:     Leaky=0.9986 | 0-Epoch=0.0000 | LeakFree=0.0000 | BayesMarkov=0.0000
+Adam-VAPO Rand[0,10) avg accuracy:     0.7039 (d0=1.0000)
+
+================================================================================
+PART B: BASELINE COMPARISON SUITE (Cell 4 Audit)
+================================================================================
+Full dataset (100%): |y_tr|=52,427, |y_te|=11,236, |set(y_tr) ∩ set(y_te)| = 0
+
+Running 4 upstream baselines on subset_frac=5% (train=2621, test=561, label_overlap=0):
+  [Upstream Disjoint Singleton Labels] SGD-LogReg        : acc = 0.0000 (4.5s)
+  [Upstream Disjoint Singleton Labels] MLP               : acc = 0.0000 (3.2s)
+  [Upstream Disjoint Singleton Labels] Hierarchical-NB   : acc = 0.0000 (3.1s)
+  [Upstream Disjoint Singleton Labels] Huffman-Softmax   : acc = 0.0000 (22.9s)
+
+Running controlled valid shared-label task (predicting d0 from ancestor digits X[:, :-1], leak-free):
+  [Valid Shared-Label d0 from Ancestors] SGD-LogReg        : acc = 0.1141
+  [Valid Shared-Label d0 from Ancestors] MLP               : acc = 0.2086
+  [Valid Shared-Label d0 from Ancestors] Hierarchical-NB   : acc = 0.2335
+  [Valid Shared-Label d0 from Ancestors] MajorityClass     : acc = 0.2335
+
+Running Per-Depth LightGBM on 100% WordNet split (Leaky X_tr_d vs Leak-Free X_tr_d[:, :depth]):
+Depth      Published LGBM    Re-run Leaky LGBM    Leak-Free Causal LGBM    ZeroFrac
+-------  ----------------  -------------------  -----------------------  ----------
+d18                1.0000               1.0000                   1.0000      1.0000
+d17                1.0000               0.9999                   0.9996      0.9996
+d16                0.9998               1.0000                   0.9978      0.9978
+d15                1.0000               0.9999                   0.9964      0.9941
+d14                0.9998               0.9888                   0.9958      0.9899
+d13                0.9991               0.9787                   0.9907      0.9807
+d12                0.9986               0.9411                   0.9778      0.9585
+d11                0.9988               0.9891                   0.9632      0.9227
+d10                0.9930               0.9056                   0.9101      0.8471
+d9                 0.8715               0.9242                   0.7933      0.7195
+d8                 0.9909               0.8862                   0.7483      0.5643
+d7                 0.9875               0.8291                   0.6282      0.4388
+d6                 0.9595               0.7348                   0.4948      0.3276
+d5                 0.9771               0.5381                   0.0235      0.1933
+d4                 0.9821               0.5106                   0.1014      0.1424
+d3                 0.8998               0.4487                   0.0324      0.1188
+d2                 0.9673               0.2941                   0.0501      0.1088
+d1                 0.7054               0.1071                   0.0331      0.1462
+d0                 0.9001               0.2096                   0.0792      0.2279
+LGBM Mean Avg. Digit Acc: Published=0.9595 | Re-run Leaky=0.7519 | Leak-Free Causal=0.6219 | Leaf d0 (Leaky vs Leak-Free)=0.2096 vs 0.0792

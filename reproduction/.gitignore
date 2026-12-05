@@ -1,0 +1,7 @@
+.cache/
+checkpoints/
+*.tar.gz
+*.gaf.gz
+*.obo
+__pycache__/
+*.pyc
